@@ -218,11 +218,9 @@
         </div>
     </div>
 
-    <!-- Navbar -->
-    <nav class="fixed top-0 w-full z-50 glass-nav transition-all duration-300">
+<nav class="fixed top-0 w-full z-50 glass-nav transition-all duration-300">
         <div class="flex justify-between items-center max-w-7xl mx-auto px-6 py-3 font-['Inter'] tracking-tight antialiased">
             <div class="flex items-center gap-6">
-                <!-- LOGO INTEGRATION -->
                 <a onclick="goHome()" class="cursor-pointer-target flex items-center">
                     <img src="egcs.jpeg" alt="EGCS Logo" class="h-12 md:h-14 object-contain mix-blend-multiply hover:scale-105 transition-transform">
                 </a>
@@ -236,8 +234,6 @@
             </div>
             
             <div class="hidden lg:flex space-x-6 items-center text-sm">
-                
-                <!-- SERVICES DROPDOWN -->
                 <div class="relative group h-full py-2">
                     <button class="text-slate-900 hover:text-primary font-bold transition-colors duration-300 flex items-center gap-1 cursor-pointer-target">
                         Services <span class="material-symbols-outlined text-sm group-hover:rotate-180 transition-transform">keyboard_arrow_down</span>
@@ -252,7 +248,6 @@
                     </div>
                 </div>
 
-                <!-- INDUSTRIES DROPDOWN -->
                 <div class="relative group h-full py-2">
                     <button class="text-slate-600 hover:text-primary font-medium transition-colors duration-300 flex items-center gap-1 cursor-pointer-target">
                         Industries <span class="material-symbols-outlined text-sm group-hover:rotate-180 transition-transform">keyboard_arrow_down</span>
@@ -263,7 +258,6 @@
                     </div>
                 </div>
 
-                <!-- LOCATIONS DROPDOWN -->
                 <div class="relative group h-full py-2">
                     <button class="text-slate-600 hover:text-primary font-medium transition-colors duration-300 flex items-center gap-1 cursor-pointer-target">
                         Locations <span class="material-symbols-outlined text-sm group-hover:rotate-180 transition-transform">keyboard_arrow_down</span>
@@ -277,12 +271,31 @@
                 </div>
 
                 <a class="text-slate-600 hover:text-primary font-medium transition-colors duration-300 cursor-pointer-target" onclick="openModal('cases')">Case Studies</a>
-                <a class="text-slate-600 hover:text-primary font-medium transition-colors duration-300 cursor-pointer-target relative" onclick="openModal('blog')">
-                    Blog
-                    
-                </a>
+                <a class="text-slate-600 hover:text-primary font-medium transition-colors duration-300 cursor-pointer-target relative" onclick="openModal('blog')">Blog</a>
                 <a class="text-slate-600 hover:text-primary font-medium transition-colors duration-300 cursor-pointer-target" onclick="openModal('about')">About Us</a>
                 <a class="bg-secondary text-white px-5 py-2 rounded-lg font-medium hover:bg-primary transition-colors cursor-pointer-target shadow-lg shadow-secondary/30" onclick="openModal('contact')">Contact</a>
+            </div>
+
+            <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden text-slate-900 hover:text-primary transition-colors focus:outline-none cursor-pointer-target p-2">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-white/95 backdrop-blur-xl border-t border-slate-200 absolute w-full left-0 top-full shadow-2xl transition-all duration-300">
+            <div class="flex flex-col px-6 py-6 space-y-4 max-h-[80vh] overflow-y-auto">
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 pb-2">Services</p>
+                <a onclick="showService('devsecops'); toggleMobileMenu()" class="text-slate-700 font-bold text-lg hover:text-primary cursor-pointer-target">DevSecOps</a>
+                <a onclick="showService('cloud'); toggleMobileMenu()" class="text-slate-700 font-bold text-lg hover:text-primary cursor-pointer-target">Cloud Services</a>
+                <a onclick="showService('aisaas'); toggleMobileMenu()" class="text-slate-700 font-bold text-lg hover:text-primary cursor-pointer-target">AI SaaS Development</a>
+                <a onclick="showService('cybersecurity'); toggleMobileMenu()" class="text-slate-700 font-bold text-lg hover:text-primary cursor-pointer-target">Cybersecurity</a>
+                <a onclick="showService('analytics'); toggleMobileMenu()" class="text-slate-700 font-bold text-lg hover:text-primary cursor-pointer-target">Data Analytics</a>
+                
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 pb-2 mt-4">Company</p>
+                <a onclick="openModal('cases'); toggleMobileMenu()" class="text-slate-700 font-bold text-lg hover:text-primary cursor-pointer-target">Case Studies</a>
+                <a onclick="openModal('blog'); toggleMobileMenu()" class="text-slate-700 font-bold text-lg hover:text-primary cursor-pointer-target">Blog</a>
+                <a onclick="openModal('about'); toggleMobileMenu()" class="text-slate-700 font-bold text-lg hover:text-primary cursor-pointer-target">About Us</a>
+                
+                <a onclick="openModal('contact'); toggleMobileMenu()" class="bg-secondary text-white px-5 py-3 rounded-lg font-medium text-center mt-6 cursor-pointer-target shadow-lg">Contact Us</a>
             </div>
         </div>
     </nav>
@@ -1268,6 +1281,22 @@
                 document.getElementById('scroll-progress').style.width = ((winScroll / height) * 100) + '%';
             });
         });
+        // ==========================================
+        // MOBILE MENU TOGGLE LOGIC
+        // ==========================================
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.querySelector('#mobile-menu-btn span');
+            
+            // Toggle visibility
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.textContent = 'close'; // Changes hamburger to an 'X'
+            } else {
+                menu.classList.add('hidden');
+                icon.textContent = 'menu'; // Changes 'X' back to hamburger
+            }
+        }
     </script>
 </body>
 </html>
